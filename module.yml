@@ -1,0 +1,24 @@
+name: q-kx-ax
+description: >-
+  The AX module for KDB-X include the Grammar of Graphics and qDoc, a documentation generation tool for q code.
+homepage: https://code.kx.com/kdb-x/modules/ax/overview.html
+namespace: kx.ax
+
+source:
+  repo: https://github.com/KxSystems/ax
+  ref: 1.2.3
+  path: .
+
+license: Apache-2.0
+
+maintainers:
+  - github: KxSystems
+
+platforms:
+  - linux
+  - linux-arm
+  - mac
+  - mac-arm
+
+compatibility:
+  kdbx: ">=5.0.0"

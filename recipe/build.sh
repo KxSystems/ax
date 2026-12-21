@@ -45,5 +45,15 @@ else
 fi
 
 cd qbitops
-make
+# The Makefile sets CC itself and overrides the conda compiler, so pass the
+# target architecture on the command line. Otherwise an osx-64 build produces
+# an arm64 bitops.mi64.so.
+case "$target_platform" in
+    osx-64)
+        make CC="${CC:-clang} -arch x86_64"
+        ;;
+    *)
+        make
+        ;;
+esac
 cp bitops.$A.$E $PREFIX/lib/q/mod/kx/ax

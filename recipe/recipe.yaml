@@ -1,5 +1,5 @@
 context:
-  version: ${{ env.get("PKGVER", default="0.0.1") }}
+  version: ${{ env.get("PKG_VERSION", default="0.0.0") }}
 
 package:
   name: q-kx-ax
@@ -44,6 +44,13 @@ tests:
         - test -f ${PREFIX}/lib/q/mod/kx/ax/bitops.ma64.so
 
 about:
+  homepage: https://code.kx.com/kdb-x/modules/ax/overview.html
+  repository: https://github.com/KxSystems/ax
+  documentation: https://github.com/KxSystems/ax/tree/main/docs
   license_file:
     - LICENSE
     - qbitops/licenses.txt
+  summary: Grammar of Graphics and qDoc capabilities for KDB-X applications.
+  description: |
+    The AX module for KDB-X include the Grammar of Graphics and qDoc, 
+    a documentation generation tool for q code.

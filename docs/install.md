@@ -1,11 +1,22 @@
-# ax kdb-x installation
+# AX KDB-X installation
 
-[`graphics.q`](../ax/graphics.q) and [`qdoc.q`](../ax/qdoc.q) is written as a module, under kdb-x's module framework. 
-Though modules can be loaded from anywhere if added to your `$QPATH`, we recommend installing under a `kx` folder within your `$QPATH`. This is to avoid name clashes with other user defined modules, as well as providing a name for other KX modules to cross reference each other.
+[`graphics.q`](../ax/graphics.q) and [`qdoc.q`](../ax/qdoc.q) is written as a module, under KDB-X's module framework. 
+
+
+## Installing from qmamba
+
+qmamba is a package manager for KDB-X. Follow the install instructions for [qmamba](https://github.com/KxSystems/qmamba/blob/main/README.md#installation).
+It is recommended that a user install this module through qmamba.
+
+```q
+qmamba:use`kx.qmamba;
+qmamba.create "myenv";
+qmamba.activate "myenv";
+qmamba.install ([SPECS:enlist"q-kx-ax"; CHANNEL:("kx";"conda-forge")]);
+ax:use`kx.ax
+```
 
 ## Installing a Release
-
-It is recommended that a user install this module through a release. 
 
 [Download a release](https://github.com/KxSystems/ax/releases) and then unzip to your module directory. The following example assumes the default install location for KDB-X.
 
